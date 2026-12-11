@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>六年級綜合領域：資訊素養 — 未來數位探險家</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --bg-space: #060a17;
+    --bg-panel: rgba(15, 23, 42, 0.88);
+    --neon-cyan: #00f0ff;
+    --neon-purple: #a855f7;
+    --neon-pink: #ec4899;
+    --neon-green: #10b981;
+    --neon-amber: #f59e0b;
+  }
+
+  * {
+    box-sizing: border-box;
+    touch-action: manipulation;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    background: radial-gradient(circle at 18% 12%, #1e1b4b 0%, #090e21 52%, #040711 100%);
+    color: #f1f5f9;
+    font-family: 'Noto Sans TC', '微軟正黑體', 'PingFang TC', sans-serif;
+    font-size: 20px;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+
+  /* 嚴格字體與字級規範 */
+  .main-title {
+    font-family: 'Zen Maru Gothic', '圓體', cursive, sans-serif;
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+  }
+
+  @media (max-width: 640px) {
+    .main-title {
+      font-size: 32px;
+    }
+  }
+
+  p, button, input, select, textarea, li, span, div {
+    font-family: 'Noto Sans TC', '微軟正黑體', 'PingFang TC', sans-serif;
+    font-size: 20px;
+  }
+
+  /* 未來科技背景網格與光暈 */
+  .cyber-grid {
+    background-image: 
+      linear-gradient(to right, rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(168, 85, 247, 0.06) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  .cyber-card {
+    background: var(--bg-panel);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.14), inset 0 0 18px rgba(168, 85, 247, 0.1);
+  }
+
+  .neon-btn {
+    min-height: 50px;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+  .neon-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.55);
+  }
+  .neon-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* 黃金 16:9 核心舞台 */
+  .stage-16-9 {
+    width: 100%;
+    max-width: 1520px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  @media (max-width: 1024px) {
+    .stage-16-9 {
+      aspect-ratio: auto;
+      height: auto;
+      min-height: 76vh;
+    }
+  }
+
+  /* 自訂捲軸 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.6);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.45);
+    border-radius: 999px;
+  }
+
+  /* 翻牌卡片 3D 動畫 */
+  .flip-card {
+    perspective: 1000px;
+    min-height: 150px;
+    cursor: pointer;
+  }
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 150px;
+    transition: transform 0.55s;
+    transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-front, .flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+  }
+
+  /* 拖曳互動樣式 */
+  .draggable-item {
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+  }
+  .draggable-item:active {
+    cursor: grabbing;
+  }
+  .touch-drag-clone {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.92;
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 240, 255, 0.6);
+  }
+
+  /* 彈跳動畫 */
+  @keyframes popIn {
+    0% { transform: scale(0.86); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .animate-pop {
+    animation: popIn 0.35s ease-out forwards;
+  }
+
+  /* 紙花畫布 */
+  #confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+  }
+</style>
+</head>
+<body class="cyber-grid relative selection:bg-cyan-500 selection:text-slate-950">
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- 頂部導航列（含縮小／收合模式切換按鈕） -->
+<header id="top-navbar" class="sticky top-0 z-40 w-full bg-slate-950/90 backdrop-blur-md border-b border-cyan-500/40 transition-all duration-300">
+  <div class="max-w-[1520px] mx-auto px-4 py-2.5">
+    <!-- 展開模式 -->
+    <div id="nav-expanded" class="flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="px-3.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300 font-bold">六年級 ‧ 綜合/生活領域</span>
+          <h1 class="main-title text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-200 to-purple-400">
+            資訊素養：未來數位探險家
+          </h1>
+        </div>
+        <div class="flex items-center gap-3 flex-wrap">
+          <!-- 專屬署名徽章 -->
+          <div class="px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-900/90 to-indigo-900/90 border border-purple-400/80 shadow-lg flex items-center gap-2">
+            <span class="text-amber-300">✦</span>
+            <span class="font-bold text-purple-100">埔和RON大師</span>
+          </div>
+          <!-- 收合切換按鈕 -->
+          <button onclick="toggleNavbar()" class="neon-btn px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-400/70 text-cyan-200 font-bold flex items-center gap-2" title="收合導航列以擴大主操作台投影空間">
+            <span>▲ 收合導航列</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 闖關式冒險進度導航列 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+        <nav class="flex flex-wrap items-center gap-2.5" aria-label="闖關學習進度">
+          <button id="tab-stage-1" onclick="switchStage(1)" class="neon-btn px-4 py-2 rounded-xl font-bold flex items-center gap-2 bg-cyan-500 text-slate-950 shadow-lg">
+            <span>🛡️ 第1關：觀念星艦站</span>
+          </button>
+          <span class="text-cyan-400 font-bold hidden sm:inline">➔</span>
+          <button id="tab-stage-2" onclick="switchStage(2)" class="neon-btn px-4 py-2 rounded-xl font-bold flex items-center gap-2 bg-slate-800/90 text-slate-300 border border-slate-600">
+            <span id="lock-icon-2">🔒</span>
+            <span>⚡ 第2關：實戰訓練營</span>
+          </button>
+          <span class="text-cyan-400 font-bold hidden sm:inline">➔</span>
+          <button id="tab-stage-3" onclick="switchStage(3)" class="neon-btn px-4 py-2 rounded-xl font-bold flex items-center gap-2 bg-slate-800/90 text-slate-300 border border-slate-600">
+            <span id="lock-icon-3">🔒</span>
+            <span>🏆 第3關：10題終極檢核</span>
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-2 text-cyan-200 font-bold bg-slate-900/90 px-4 py-1.5 rounded-xl border border-cyan-500/30">
+          <span>🚀 探險能源：</span>
+          <span id="total-energy-badge" class="text-amber-300">0 %</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 收合模式精簡列 -->
+    <div id="nav-collapsed" class="hidden flex items-center justify-between gap-3 py-1">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="font-bold text-cyan-300">🚀 資訊素養大挑戰</span>
+        <div class="flex items-center gap-2">
+          <button onclick="switchStage(1)" id="mini-tab-1" class="px-3.5 py-1 rounded-lg bg-cyan-500 text-slate-950 font-bold min-h-[48px]">第1關 觀念</button>
+          <button onclick="switchStage(2)" id="mini-tab-2" class="px-3.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold min-h-[48px]">第2關 實作</button>
+          <button onclick="switchStage(3)" id="mini-tab-3" class="px-3.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold min-h-[48px]">第3關 測驗</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="px-3.5 py-1 rounded-full bg-purple-900/80 border border-purple-400/70 text-purple-100 font-bold hidden sm:inline">埔和RON大師</span>
+        <button onclick="toggleNavbar()" class="neon-btn px-4 py-1.5 rounded-xl bg-cyan-600/30 hover:bg-cyan-500/40 border border-cyan-400 text-cyan-200 font-bold">
+          ▼ 展開導航列
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 黃金 16:9 主操作舞台 -->
+<main class="p-3 sm:p-5">
+  <div class="stage-16-9 cyber-card rounded-3xl p-4 sm:p-6 relative">
+
+    <!-- ==================== 第 1 關：觀念星艦站 ==================== -->
+    <section id="stage-1" class="flex-1 flex flex-col justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-500/30 pb-3">
+        <div>
+          <span class="text-cyan-400 font-bold">STAGE 01 ‧ 核心觀念探索</span>
+          <h2 class="font-bold text-white mt-0.5">四大資訊素養能量艙（翻轉閃示卡 ＆ 科技實驗模擬器）</h2>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-900/90 px-4 py-2 rounded-xl border border-cyan-400/40">
+          <span class="text-cyan-300 font-bold">能量艙啟動進度：</span>
+          <span id="s1-progress-text" class="text-amber-300 font-bold">1 / 4 已啟動</span>
+        </div>
+      </div>
+
+      <!-- 四大領域切換按鈕 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <button onclick="selectConceptPillar(0)" id="pillar-btn-0" class="neon-btn p-3 rounded-2xl bg-cyan-500/25 border-2 border-cyan-400 text-left flex items-center justify-between">
+          <div>
+            <div class="text-cyan-300 font-bold">① 資訊安全與隱私</div>
+            <div class="text-slate-200">個資、密碼、防詐交友</div>
+          </div>
+          <span id="pillar-check-0" class="text-2xl">⚡</span>
+        </button>
+        <button onclick="selectConceptPillar(1)" id="pillar-btn-1" class="neon-btn p-3 rounded-2xl bg-slate-800/80 border border-slate-600 text-left flex items-center justify-between">
+          <div>
+            <div class="text-purple-300 font-bold">② 數位公民與倫理</div>
+            <div class="text-slate-200">反霸凌、智慧財產權</div>
+          </div>
+          <span id="pillar-check-1" class="text-2xl">🔋</span>
+        </button>
+        <button onclick="selectConceptPillar(2)" id="pillar-btn-2" class="neon-btn p-3 rounded-2xl bg-slate-800/80 border border-slate-600 text-left flex items-center justify-between">
+          <div>
+            <div class="text-pink-300 font-bold">③ 檢索與媒體識讀</div>
+            <div class="text-slate-200">關鍵字、假訊息、AI</div>
+          </div>
+          <span id="pillar-check-2" class="text-2xl">🔋</span>
+        </button>
+        <button onclick="selectConceptPillar(3)" id="pillar-btn-3" class="neon-btn p-3 rounded-2xl bg-slate-800/80 border border-slate-600 text-left flex items-center justify-between">
+          <div>
+            <div class="text-emerald-300 font-bold">④ 運算思維與工具</div>
+            <div class="text-slate-200">問題拆解、3010護眼</div>
+          </div>
+          <span id="pillar-check-3" class="text-2xl">🔋</span>
+        </button>
+      </div>
+
+      <!-- 動態內容區：左側閃示卡 + 右側動態操作模擬器 -->
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch my-1">
+        <!-- 左側：重點摘要與 4 張閃示卡 (Flashcards) -->
+        <div class="lg:col-span-7 bg-slate-900/85 rounded-2xl p-4 border border-cyan-500/30 flex flex-col justify-between gap-3">
+          <div id="pillar-summary" class="space-y-1.5">
+            <!-- JS 動態填入 -->
+          </div>
+
+          <div>
+            <p class="text-cyan-300 font-bold mb-2">💡 點擊下方「閃示翻轉卡」翻面學習具體做法：</p>
+            <div id="flashcards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- JS 動態生成 4 張閃示卡 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：動態操作/探索模擬器 (Interactive Simulation) -->
+        <div class="lg:col-span-5 bg-slate-950/90 rounded-2xl p-4 border-2 border-purple-500/50 flex flex-col justify-between">
+          <div id="simulation-box" class="h-full flex flex-col justify-between">
+            <!-- JS 動態切換對應主題的互動模擬器 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部過關按鈕 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-cyan-500/30">
+        <p class="text-slate-300">提示：探索四個能量艙並啟動後，即可解鎖「第2關：實戰訓練營」！</p>
+        <button id="btn-unlock-s2" onclick="unlockAndGoStage2()" class="neon-btn px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black shadow-lg">
+          🚀 完成觀念探索，前往第2關實作 ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 第 2 關：實戰訓練營 ==================== -->
+    <section id="stage-2" class="hidden flex-1 flex flex-col justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-purple-500/40 pb-3">
+        <div>
+          <span class="text-purple-400 font-bold">STAGE 02 ‧ 互動任務實戰</span>
+          <h2 class="font-bold text-white mt-0.5">四大數位特工任務（完成互動挑戰累積能源核心）</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="selectMission(0)" id="m-tab-0" class="neon-btn px-3.5 py-2 rounded-xl bg-purple-600 text-white font-bold">任務1：概念分類桶</button>
+          <button onclick="selectMission(1)" id="m-tab-1" class="neon-btn px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold">任務2：拖拉配對</button>
+          <button onclick="selectMission(2)" id="m-tab-2" class="neon-btn px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold">任務3：記憶對對碰</button>
+          <button onclick="selectMission(3)" id="m-tab-3" class="neon-btn px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold">任務4：資安防護盾</button>
+        </div>
+      </div>
+
+      <!-- 任務操作主舞台 -->
+      <div id="mission-container" class="flex-1 bg-slate-900/85 rounded-2xl p-4 border border-purple-400/40 flex flex-col justify-between overflow-y-auto">
+        <!-- JS 動態載入 4 種互動小遊戲 -->
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-purple-500/40">
+        <div class="flex items-center gap-2">
+          <span class="text-purple-300 font-bold">實戰完成度：</span>
+          <span id="s2-mission-count" class="text-amber-300 font-bold">0 / 4 項任務完成</span>
+        </div>
+        <button onclick="unlockAndGoStage3()" class="neon-btn px-6 py-3 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-600 text-white font-black shadow-lg">
+          🏆 進入第3關：10題終極檢核測驗 ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 第 3 關：10題互動小測驗 ==================== -->
+    <section id="stage-3" class="hidden flex-1 flex flex-col justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-400/40 pb-3">
+        <div>
+          <span class="text-amber-400 font-bold">STAGE 03 ‧ 終點成效檢核（完整 10 題）</span>
+          <h2 class="font-bold text-white mt-0.5">未來數位探險家認證測驗</h2>
+        </div>
+        <div class="flex items-center gap-3 flex-wrap">
+          <span id="quiz-progress-badge" class="px-4 py-1.5 rounded-xl bg-slate-800 border border-cyan-400/50 text-cyan-300 font-bold">第 1 / 10 題</span>
+          <span id="quiz-score-badge" class="px-4 py-1.5 rounded-xl bg-slate-800 border border-amber-400/50 text-amber-300 font-bold">目前得分：0 分</span>
+        </div>
+      </div>
+
+      <!-- 測驗進行中畫面 -->
+      <div id="quiz-active-area" class="flex-1 flex flex-col justify-between gap-4">
+        <div class="bg-slate-900/90 rounded-2xl p-5 border border-cyan-400/40">
+          <div class="flex items-center gap-2 mb-2 flex-wrap">
+            <span id="quiz-category-tag" class="px-3 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-bold">主題標籤</span>
+            <span id="quiz-type-tag" class="px-3 py-1 rounded-lg bg-purple-500/20 text-purple-300 font-bold">題型</span>
+          </div>
+          <p id="quiz-question-text" class="font-bold text-white leading-relaxed">題目載入中...</p>
+        </div>
+
+        <!-- 四個選項按鈕 -->
+        <div id="quiz-options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- JS 生成選項 -->
+        </div>
+
+        <!-- 即時回饋與觀念解析小叮嚀 -->
+        <div id="quiz-feedback-box" class="hidden rounded-2xl p-4 border-2 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex-1">
+              <div id="quiz-feedback-title" class="font-bold mb-1"></div>
+              <p id="quiz-feedback-explanation" class="text-slate-100"></p>
+            </div>
+            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="neon-btn px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black shrink-0">
+              下一題 ➔
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 測驗總結算看板 -->
+      <div id="quiz-result-area" class="hidden flex-1 flex flex-col items-center justify-center text-center bg-slate-900/90 rounded-2xl p-6 border-2 border-amber-400/60 gap-4 animate-pop">
+        <div class="text-5xl">🏅</div>
+        <h3 class="font-black text-amber-300 text-3xl">恭喜完成「資訊素養」10題終極檢核！</h3>
+        <div class="px-8 py-4 rounded-2xl bg-slate-950 border border-cyan-400/50">
+          <p class="text-slate-300">你的總成績</p>
+          <p id="final-score-display" class="font-black text-cyan-300 text-4xl my-1">100 分</p>
+          <p id="final-rank-title" class="font-bold text-purple-300">稱號：星際資訊安全大師</p>
+        </div>
+        <p id="final-comment" class="max-w-2xl text-slate-200"></p>
+        <div class="flex flex-wrap items-center justify-center gap-4 mt-2">
+          <button onclick="resetQuiz()" class="neon-btn px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black">
+            🔄 再挑戰一次（重置測驗）
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+/* ================= 1. Web Audio API 音效合成引擎 ================= */
+const AudioEngine = (() => {
+  let ctx = null;
+  function getCtx() {
+    if (!ctx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      ctx = new AudioContext();
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  return {
+    playClick() {
+      try {
+        const c = getCtx();
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(640, c.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(320, c.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.14, c.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start();
+        osc.stop(c.currentTime + 0.08);
+      } catch (e) {}
+    },
+    playSuccess() {
+      try {
+        const c = getCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6 和弦
+        notes.forEach((freq, idx) => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, c.currentTime + idx * 0.07);
+          gain.gain.setValueAtTime(0.18, c.currentTime + idx * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + idx * 0.07 + 0.25);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(c.currentTime + idx * 0.07);
+          osc.stop(c.currentTime + idx * 0.07 + 0.25);
+        });
+      } catch (e) {}
+    },
+    playError() {
+      try {
+        const c = getCtx();
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, c.currentTime);
+        osc.frequency.linearRampToValueAtTime(155, c.currentTime + 0.22);
+        gain.gain.setValueAtTime(0.14, c.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.22);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start();
+        osc.stop(c.currentTime + 0.22);
+      } catch (e) {}
+    }
+  };
+})();
+
+/* ================= 2. 柔和紙花慶祝動畫 ================= */
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#00f0ff', '#a855f7', '#facc15', '#34d399', '#f472b6'];
+  const pieces = Array.from({ length: 70 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height * 0.3 - 50,
+    r: Math.random() * 7 + 4,
+    dx: (Math.random() - 0.5) * 4,
+    dy: Math.random() * 4 + 2,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    tilt: Math.random() * 10
+  }));
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.dx;
+      p.y += p.dy;
+      p.tilt += 0.1;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, p.r, p.r * 0.6, p.tilt, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    frame++;
+    if (frame < 75) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+/* ================= 3. 頂部導航收合與關卡循序解鎖 ================= */
+let isNavCollapsed = false;
+let unlockedStages = [true, false, false];
+let currentStage = 1;
+let visitedPillars = [true, false, false, false];
+let completedMissions = [false, false, false, false];
+let quizScore = 0;
+
+function updateTotalEnergy() {
+  const pScore = visitedPillars.filter(Boolean).length * 7.5; // 30%
+  const mScore = completedMissions.filter(Boolean).length * 10; // 40%
+  const qScore = (quizScore / 100) * 30; // 30%
+  const total = Math.round(pScore + mScore + qScore);
+  document.getElementById('total-energy-badge').textContent = `${total} %`;
+}
+
+function toggleNavbar() {
+  AudioEngine.playClick();
+  isNavCollapsed = !isNavCollapsed;
+  document.getElementById('nav-expanded').classList.toggle('hidden', isNavCollapsed);
+  document.getElementById('nav-collapsed').classList.toggle('hidden', !isNavCollapsed);
+}
+
+function switchStage(stageNum) {
+  if (!unlockedStages[stageNum - 1]) {
+    AudioEngine.playError();
+    alert(`請先完成前一關的探索，才能解鎖第 ${stageNum} 關喔！`);
+    return;
+  }
+  AudioEngine.playClick();
+  currentStage = stageNum;
+  [1, 2, 3].forEach(n => {
+    document.getElementById(`stage-${n}`).classList.toggle('hidden', n !== stageNum);
+    const tab = document.getElementById(`tab-stage-${n}`);
+    const mini = document.getElementById(`mini-tab-${n}`);
+    if (n === stageNum) {
+      tab.className = 'neon-btn px-4 py-2 rounded-xl font-bold flex items-center gap-2 bg-cyan-500 text-slate-950 shadow-lg';
+      mini.className = 'px-3.5 py-1 rounded-lg bg-cyan-500 text-slate-950 font-bold min-h-[48px]';
+    } else {
+      tab.className = 'neon-btn px-4 py-2 rounded-xl font-bold flex items-center gap-2 bg-slate-800/90 text-slate-300 border border-slate-600';
+      mini.className = 'px-3.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold min-h-[48px]';
+    }
+  });
+}
+
+function unlockAndGoStage2() {
+  unlockedStages[1] = true;
+  document.getElementById('lock-icon-2').textContent = '🔓';
+  AudioEngine.playSuccess();
+  switchStage(2);
+  selectMission(0);
+}
+
+function unlockAndGoStage3() {
+  unlockedStages[2] = true;
+  document.getElementById('lock-icon-3').textContent = '🔓';
+  AudioEngine.playSuccess();
+  switchStage(3);
+  renderQuizQuestion();
+}
+
+/* ================= 4. 第1關：觀念星艦站（閃示卡 + 動態模擬器） ================= */
+const pillarsData = [
+  {
+    title: "① 資訊安全與個人隱私保護（最重要）",
+    desc: "低年級開始就需要建立的防護網，避免成為網路詐騙或犯罪的目標。保護好個人資料與帳號密碼，就是守護自己的安全！",
+    cards: [
+      { front: "🔐 個資不外露", back: "認識個人資料（真實姓名、地址、電話、學校班級、照片），在網路註冊帳號或聊天時絕不隨便透露。" },
+      { front: "🔑 密碼安全", back: "設定高強度密碼（英文大小寫＋數字＋符號），不與他人共用帳號，公用電腦不勾選「記住密碼」。" },
+      { front: "🎣 防範網路陷阱", back: "辨識釣魚連結、不隨意下載不明檔案，遇到彈跳視窗或中獎訊息要立刻找大人確認。" },
+      { front: "🤝 交友安全", back: "明白網路上的「朋友」不等於真實世界的朋友，絕不單獨與網友見面，也不傳送私密照片。" }
+    ],
+    simType: "password"
+  },
+  {
+    title: "② 數位公民與網路倫理",
+    desc: "在虛擬世界中，依然要遵守現實世界的道德與法律規範。尊重他人發言、拒絕網路霸凌，並懂得尊重創作者的智慧財產權！",
+    cards: [
+      { front: "💬 網路禮儀", back: "在留言板、遊戲聊天室或班級群組發言時保持尊重，不人身攻擊、不惡意散播謠言。" },
+      { front: "🛡️ 面對網路霸凌", back: "遇到惡意辱罵或排擠時，保持冷靜不回罵，第一時間「截圖保留證據」並向師長求助。" },
+      { front: "©️ 尊重智慧財產權", back: "網路找得到的圖片或文章不等於可以隨便拿來用，做報告時會標註資料來源，不下載盜版軟體或影音。" },
+      { front: "♻️ 創用CC授權", back: "認識創用CC（Creative Commons）授權概念，依作者標示的條件（如姓名標示、非商業性）合法使用。" }
+    ],
+    simType: "cc"
+  },
+  {
+    title: "③ 資訊檢索與媒體識讀（思辨能力）",
+    desc: "面對網路上的海量資訊，培養懷疑與查證精神，學會拆解關鍵字、辨識假訊息，並正確運用生成式 AI 輔助學習！",
+    cards: [
+      { front: "🔍 有效搜尋技巧", back: "學會拆解問題、提煉「關鍵字」，使用搜尋引擎（如 Google）尋找課業或生活問題的解答。" },
+      { front: "📰 辨識內容農場", back: "培養懷疑精神，不輕信聳動標題或內容農場文章，不被誇張的轉發訊息欺騙。" },
+      { front: "✅ 假訊息查核三步", back: "透過「查證來源、比對多家媒體、確認發布時間」三大步驟來判斷資訊真偽。" },
+      { front: "🤖 認識生成式 AI", back: "了解 AI（如 ChatGPT）的運作原理與限制，知道 AI 可能會產生錯誤資訊（幻覺），作為輔助學習而非抄襲。" }
+    ],
+    simType: "fakenews"
+  },
+  {
+    title: "④ 基礎運算思維與數位工具應用",
+    desc: "將科技轉化為學習與創作的生產力工具！熟悉文書與檔案管理、運用運算思維解決問題，並養成健康護眼的上網習慣。",
+    cards: [
+      { front: "📁 基本硬體與文書", back: "熟悉鍵盤打字（中英輸入）、檔案管理（建立資料夾、存檔與備份），以及簡報與文件排版操作。" },
+      { front: "🧩 運算思維啟蒙", back: "透過不插電遊戲或 Scratch，學習「問題拆解、模式識別、演算法設計」來解決複雜任務。" },
+      { front: "👀 3010護眼法則", back: "保持正確坐姿與用眼距離，遵守用眼 30 分鐘休息 10 分鐘（3010法則），保護靈魂之窗。" },
+      { front: "⏰ 健康上網管理", back: "學習自我管理螢幕使用時間，規劃作息與運動，避免網路與遊戲成癮。" }
+    ],
+    simType: "eyecare"
+  }
+];
+
+function selectConceptPillar(idx) {
+  AudioEngine.playClick();
+  visitedPillars[idx] = true;
+  updateTotalEnergy();
+
+  const count = visitedPillars.filter(Boolean).length;
+  document.getElementById('s1-progress-text').textContent = `${count} / 4 已啟動`;
+
+  [0, 1, 2, 3].forEach(i => {
+    const btn = document.getElementById(`pillar-btn-${i}`);
+    const check = document.getElementById(`pillar-check-${i}`);
+    check.textContent = visitedPillars[i] ? '⚡' : '🔋';
+    if (i === idx) {
+      btn.className = 'neon-btn p-3 rounded-2xl bg-cyan-500/25 border-2 border-cyan-400 text-left flex items-center justify-between shadow-lg';
+    } else {
+      btn.className = 'neon-btn p-3 rounded-2xl bg-slate-800/80 border border-slate-600 text-left flex items-center justify-between';
+    }
+  });
+
+  const data = pillarsData[idx];
+  document.getElementById('pillar-summary').innerHTML = `
+    <h3 class="font-bold text-cyan-300 text-2xl">${data.title}</h3>
+    <p class="text-slate-100 leading-relaxed">${data.desc}</p>
+  `;
+
+  // 生成 4 張翻轉閃示卡 (Flashcards)
+  const fcGrid = document.getElementById('flashcards-grid');
+  fcGrid.innerHTML = data.cards.map(c => `
+    <div class="flip-card" onclick="this.classList.toggle('flipped'); AudioEngine.playClick();">
+      <div class="flip-card-inner">
+        <div class="flip-front bg-gradient-to-br from-slate-800 to-indigo-950 border-2 border-cyan-400/50">
+          <span class="font-bold text-cyan-200">${c.front}</span>
+          <span class="text-slate-400 mt-2">👆 點擊翻面看重點</span>
+        </div>
+        <div class="flip-back bg-gradient-to-br from-cyan-950 to-purple-950 border-2 border-amber-400">
+          <p class="text-white leading-snug">${c.back}</p>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  renderSimulation(data.simType);
+}
+
+/* 動態操作/探索模擬器 (Interactive Simulation) */
+function renderSimulation(type) {
+  const box = document.getElementById('simulation-box');
+  if (type === 'password') {
+    box.innerHTML = `
+      <div>
+        <span class="px-3 py-1 rounded-lg bg-purple-500/30 text-purple-200 font-bold">🔬 動態模擬器：密碼防護罩檢測儀</span>
+        <p class="text-slate-200 mt-2">輸入一組測試密碼，即時觀察防護能量變化：</p>
+        <input type="text" id="sim-pwd-input" oninput="evaluatePassword(this.value)" placeholder="請輸入測試密碼..." class="w-full mt-3 px-4 py-3 rounded-xl bg-slate-900 border-2 border-cyan-400 text-white focus:outline-none">
+      </div>
+      <div class="my-3 space-y-2">
+        <div class="flex justify-between font-bold">
+          <span>防護等級：</span>
+          <span id="sim-pwd-label" class="text-rose-400">尚未輸入</span>
+        </div>
+        <div class="w-full h-5 bg-slate-800 rounded-full overflow-hidden border border-slate-600">
+          <div id="sim-pwd-bar" class="h-full w-0 bg-rose-500 transition-all duration-300"></div>
+        </div>
+        <ul id="sim-pwd-tips" class="text-slate-300 space-y-1 pt-2">
+          <li>⬜ 長度至少 8 個字元</li>
+          <li>⬜ 包含大寫與小寫英文字母</li>
+          <li>⬜ 包含數字 (0-9) 與特殊符號 (!@#)</li>
+        </ul>
+      </div>
+      <p class="text-amber-300 font-bold">💡 提醒：絕不使用生日、電話或 123456 當密碼！</p>
+    `;
+  } else if (type === 'cc') {
+    box.innerHTML = `
+      <div>
+        <span class="px-3 py-1 rounded-lg bg-purple-500/30 text-purple-200 font-bold">🔬 動態模擬器：創用CC授權解碼器</span>
+        <p class="text-slate-200 mt-2">點擊下方不同的創用CC標章，動態檢視使用規範：</p>
+        <div class="grid grid-cols-2 gap-2 mt-3">
+          <button onclick="showCCRule('BY')" class="neon-btn p-2.5 rounded-xl bg-slate-800 border border-cyan-400 text-cyan-200 font-bold">👤 BY 姓名標示</button>
+          <button onclick="showCCRule('NC')" class="neon-btn p-2.5 rounded-xl bg-slate-800 border border-cyan-400 text-cyan-200 font-bold">💲 NC 非商業性</button>
+          <button onclick="showCCRule('ND')" class="neon-btn p-2.5 rounded-xl bg-slate-800 border border-cyan-400 text-cyan-200 font-bold">🟰 ND 禁止改作</button>
+          <button onclick="showCCRule('SA')" class="neon-btn p-2.5 rounded-xl bg-slate-800 border border-cyan-400 text-cyan-200 font-bold">🔄 SA 相同方式分享</button>
+        </div>
+      </div>
+      <div id="cc-rule-display" class="p-4 rounded-xl bg-slate-900 border border-amber-400/50 text-amber-200 my-2">
+        請點擊上方任一創用CC圖示按鈕，立即解析授權規定！
+      </div>
+    `;
+  } else if (type === 'fakenews') {
+    box.innerHTML = `
+      <div>
+        <span class="px-3 py-1 rounded-lg bg-purple-500/30 text-purple-200 font-bold">🔬 動態模擬器：假訊息破綻放大鏡</span>
+        <p class="text-slate-200 mt-2">點擊這則群組轉傳訊息的可疑破綻：</p>
+        <div class="p-3 rounded-xl bg-slate-900 border border-rose-400/60 mt-2 space-y-2">
+          <button onclick="revealFakeClue(1)" class="w-full text-left p-2.5 rounded-lg bg-rose-950/60 hover:bg-rose-900/80 text-rose-200 font-bold">
+            🚨 標題：「震驚！明天起全台停水七天，不轉發給10個群組就領不到補助！」
+          </button>
+          <button onclick="revealFakeClue(2)" class="w-full text-left p-2.5 rounded-lg bg-amber-950/60 hover:bg-amber-900/80 text-amber-200 font-bold">
+            🔗 網址：http://free-gift-news999.xyz/2019-old-news
+          </button>
+        </div>
+      </div>
+      <div id="fake-clue-result" class="p-3 rounded-xl bg-slate-900 border border-cyan-400/50 text-cyan-200 mt-2">
+        👆 點擊上方標題或網址，找出假訊息的特徵！
+      </div>
+    `;
+  } else if (type === 'eyecare') {
+    box.innerHTML = `
+      <div>
+        <span class="px-3 py-1 rounded-lg bg-purple-500/30 text-purple-200 font-bold">🔬 動態模擬器：3010護眼時間儀</span>
+        <p class="text-slate-200 mt-2">撥動時間滑桿，觀察連續使用螢幕的疲勞狀態：</p>
+        <input type="range" min="10" max="120" step="10" value="30" oninput="updateEyeSim(this.value)" class="w-full mt-4 accent-cyan-400 h-4 cursor-pointer">
+        <div class="flex justify-between text-slate-300 mt-1">
+          <span>10分鐘</span>
+          <span id="eye-min-val" class="text-cyan-300 font-bold">目前：30 分鐘</span>
+          <span>120分鐘</span>
+        </div>
+      </div>
+      <div id="eye-status-box" class="p-4 rounded-xl bg-emerald-950/70 border border-emerald-400 text-emerald-200 my-2">
+        ✅ 剛好 30 分鐘！請立刻起身望遠凝視 10 分鐘（3010護眼法則）。
+      </div>
+    `;
+  }
+}
+
+function evaluatePassword(pwd) {
+  let score = 0;
+  const hasLen = pwd.length >= 8;
+  const hasCase = /[a-z]/.test(pwd) && /[A-Z]/.test(pwd);
+  const hasNumSym = /[0-9]/.test(pwd) && /[^A-Za-z0-9]/.test(pwd);
+  if (hasLen) score += 34;
+  if (hasCase) score += 33;
+  if (hasNumSym) score += 33;
+
+  const bar = document.getElementById('sim-pwd-bar');
+  const label = document.getElementById('sim-pwd-label');
+  const tips = document.getElementById('sim-pwd-tips');
+  bar.style.width = `${score}%`;
+
+  if (score === 0) {
+    bar.className = 'h-full bg-rose-500 transition-all duration-300';
+    label.textContent = '尚未輸入';
+    label.className = 'text-rose-400';
+  } else if (score < 67) {
+    bar.className = 'h-full bg-amber-500 transition-all duration-300';
+    label.textContent = '脆弱（容易被破解）';
+    label.className = 'text-amber-400';
+  } else if (score < 100) {
+    bar.className = 'h-full bg-cyan-400 transition-all duration-300';
+    label.textContent = '良好（再加一點變化更強）';
+    label.className = 'text-cyan-300';
+  } else {
+    bar.className = 'h-full bg-emerald-400 transition-all duration-300';
+    label.textContent = '無敵星艦級強密碼！';
+    label.className = 'text-emerald-300';
+    AudioEngine.playSuccess();
+  }
+
+  tips.innerHTML = `
+    <li>${hasLen ? '✅' : '⬜'} 長度至少 8 個字元</li>
+    <li>${hasCase ? '✅' : '⬜'} 包含大寫與小寫英文字母</li>
+    <li>${hasNumSym ? '✅' : '⬜'} 包含數字 (0-9) 與特殊符號 (!@#)</li>
+  `;
+}
+
+function showCCRule(code) {
+  AudioEngine.playClick();
+  const map = {
+    BY: '【BY 姓名標示】使用這張圖片或文章時，必須清楚標註原作者姓名與資料來源網址！',
+    NC: '【NC 非商業性】只能用在學校報告、個人學習等非營利用途，不可以拿去印製商品販售賺錢。',
+    ND: '【ND 禁止改作】必須完整保留作品原本的樣子，不可以隨意裁剪、變色或修改內容。',
+    SA: '【SA 相同方式分享】如果你修改了這份作品，新作品也必須採用完全相同的創用CC授權條款分享出去。'
+  };
+  document.getElementById('cc-rule-display').textContent = map[code];
+}
+
+function revealFakeClue(num) {
+  AudioEngine.playClick();
+  const el = document.getElementById('fake-clue-result');
+  if (num === 1) {
+    el.textContent = '🔍 破綻1：使用「震驚、情緒勒索、要求瘋狂轉發」是典型內容農場假訊息與詐騙誘餌！';
+  } else {
+    el.textContent = '🔍 破綻2：網址不是官方機構（.gov.tw），且藏有 2019 舊年份，屬於舊聞重炒的假網址！';
+  }
+}
+
+function updateEyeSim(val) {
+  const min = parseInt(val, 10);
+  document.getElementById('eye-min-val').textContent = `目前：${min} 分鐘`;
+  const box = document.getElementById('eye-status-box');
+  if (min <= 30) {
+    box.className = 'p-4 rounded-xl bg-emerald-950/70 border border-emerald-400 text-emerald-200 my-2';
+    box.textContent = `✅ ${min} 分鐘在健康範圍內！記得滿 30 分鐘就要休息 10 分鐘喔。`;
+  } else if (min <= 60) {
+    box.className = 'p-4 rounded-xl bg-amber-950/70 border border-amber-400 text-amber-200 my-2';
+    box.textContent = `⚠️ 已經連續用眼 ${min} 分鐘囉！請立刻看遠方綠樹休息 10 分鐘！`;
+  } else {
+    box.className = 'p-4 rounded-xl bg-rose-950/70 border border-rose-400 text-rose-200 my-2';
+    box.textContent = `🚨 警告！連續使用 ${min} 分鐘嚴重過度用眼，容易造成近視加深與肩頸疲勞！`;
+  }
+}
+
+/* ================= 5. 第2關：四大實戰互動模式 ================= */
+function markMissionDone(idx) {
+  if (!completedMissions[idx]) {
+    completedMissions[idx] = true;
+    updateTotalEnergy();
+    AudioEngine.playSuccess();
+    launchConfetti();
+    const doneCount = completedMissions.filter(Boolean).length;
+    document.getElementById('s2-mission-count').textContent = `${doneCount} / 4 項任務完成`;
+    const tab = document.getElementById(`m-tab-${idx}`);
+    if (tab && !tab.textContent.includes('✅')) {
+      tab.textContent += ' ✅';
+    }
+  }
+}
+
+function selectMission(idx) {
+  AudioEngine.playClick();
+  [0, 1, 2, 3].forEach(i => {
+    const tab = document.getElementById(`m-tab-${i}`);
+    tab.className = (i === idx)
+      ? 'neon-btn px-3.5 py-2 rounded-xl bg-purple-600 text-white font-bold shadow-lg'
+      : 'neon-btn px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold';
+  });
+
+  const container = document.getElementById('mission-container');
+  if (idx === 0) renderMissionCategorize(container);
+  else if (idx === 1) renderMissionDragMatch(container);
+  else if (idx === 2) renderMissionMemory(container);
+  else if (idx === 3) renderMissionArcade(container);
+}
+
+/* 通用觸控拖曳輔助 (支援平板/手機 Touch Event 拖拉) */
+let activeTouchEl = null;
+let touchClone = null;
+let onTouchDropCallback = null;
+
+function enableTouchDrag(el, dropSelector, callback) {
+  el.addEventListener('touchstart', (e) => {
+    if (el.dataset.locked === 'true') return;
+    activeTouchEl = el;
+    onTouchDropCallback = callback;
+    const touch = e.touches[0];
+    touchClone = el.cloneNode(true);
+    touchClone.classList.add('touch-drag-clone');
+    touchClone.style.width = `${el.offsetWidth}px`;
+    touchClone.style.left = `${touch.clientX - el.offsetWidth / 2}px`;
+    touchClone.style.top = `${touch.clientY - el.offsetHeight / 2}px`;
+    document.body.appendChild(touchClone);
+  }, { passive: true });
+
+  el.addEventListener('touchmove', (e) => {
+    if (!touchClone) return;
+    e.preventDefault();
+    const touch = e.touches[0];
+    touchClone.style.left = `${touch.clientX - touchClone.offsetWidth / 2}px`;
+    touchClone.style.top = `${touch.clientY - touchClone.offsetHeight / 2}px`;
+  }, { passive: false });
+
+  el.addEventListener('touchend', (e) => {
+    if (!touchClone || !activeTouchEl) return;
+    const touch = e.changedTouches[0];
+    touchClone.remove();
+    touchClone = null;
+
+    const targetUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+    const dropZone = targetUnder ? targetUnder.closest(dropSelector) : null;
+    if (dropZone && onTouchDropCallback) {
+      onTouchDropCallback(activeTouchEl, dropZone);
+    }
+    activeTouchEl = null;
+  });
+}
+
+/* 任務1：概念分類桶 (Categorization) */
+let selectedCatChip = null;
+let draggedId = null;
+
+function renderMissionCategorize(container) {
+  const items = [
+    { id: 'c1', text: '我家住在中山路二段88號', bucket: 'private' },
+    { id: 'c2', text: '我最喜歡打羽球和看科幻小說', bucket: 'public' },
+    { id: 'c3', text: '爸爸的手機號碼 0988-123456', bucket: 'private' },
+    { id: 'c4', text: '今天自然課觀察到了獨角仙', bucket: 'public' },
+    { id: 'c5', text: '穿著校服並露出學校班級牌的照片', bucket: 'private' },
+    { id: 'c6', text: '自己設計的 Scratch 太空小遊戲作品', bucket: 'public' }
+  ];
+
+  container.innerHTML = `
+    <div>
+      <h3 class="font-bold text-cyan-300">📦 任務1：概念分類桶 — 個資防護分類站</h3>
+      <p class="text-slate-200">請將下方資料卡片「拖曳」或「先點選卡片再點分類桶」，放進正確的分類框中！</p>
+      <div id="cat-pool" class="flex flex-wrap gap-2.5 my-3 p-3 rounded-xl bg-slate-950/80 border border-slate-700 min-h-[76px]">
+        ${items.map(it => `
+          <div id="${it.id}" draggable="true" data-bucket="${it.bucket}"
+               ondragstart="draggedId=this.id; event.dataTransfer.setData('text/plain', this.id)"
+               onclick="selectChipForBucket(this)"
+               class="draggable-item cat-chip px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border-2 border-cyan-400/60 text-white font-bold shadow">
+            ${it.text}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
+      <div id="bucket-private" data-bucket-type="private"
+           ondragover="event.preventDefault()" ondrop="handleDropBucket(event, 'private')" onclick="placeSelectedChip('private')"
+           class="cat-drop-zone rounded-2xl p-4 bg-rose-950/40 border-2 border-dashed border-rose-400 flex flex-col gap-2 min-h-[160px] cursor-pointer">
+        <div class="font-bold text-rose-300">🔒 機密個資桶（絕對不可公開）</div>
+        <div class="bucket-list flex flex-wrap gap-2"></div>
+      </div>
+      <div id="bucket-public" data-bucket-type="public"
+           ondragover="event.preventDefault()" ondrop="handleDropBucket(event, 'public')" onclick="placeSelectedChip('public')"
+           class="cat-drop-zone rounded-2xl p-4 bg-emerald-950/40 border-2 border-dashed border-emerald-400 flex flex-col gap-2 min-h-[160px] cursor-pointer">
+        <div class="font-bold text-emerald-300">🌐 安全分享桶（可安心分享）</div>
+        <div class="bucket-list flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+    <div id="cat-feedback" class="text-amber-300 font-bold mt-2">支援滑鼠拖曳、平板觸控拖拉與點擊放置！</div>
+  `;
+
+  document.querySelectorAll('.cat-chip').forEach(chip => {
+    enableTouchDrag(chip, '.cat-drop-zone', (el, zone) => {
+      processBucketPlacement(el, zone.getAttribute('data-bucket-type'));
+    });
+  });
+}
+
+function selectChipForBucket(el) {
+  if (el.dataset.locked === 'true') return;
+  AudioEngine.playClick();
+  document.querySelectorAll('#cat-pool .cat-chip').forEach(c => c.classList.remove('ring-4', 'ring-amber-400'));
+  selectedCatChip = el;
+  el.classList.add('ring-4', 'ring-amber-400');
+}
+function placeSelectedChip(targetBucket) {
+  if (selectedCatChip) {
+    processBucketPlacement(selectedCatChip, targetBucket);
+    selectedCatChip = null;
+  }
+}
+function handleDropBucket(e, targetBucket) {
+  e.preventDefault();
+  const id = e.dataTransfer.getData('text/plain') || draggedId;
+  const el = document.getElementById(id);
+  if (el) processBucketPlacement(el, targetBucket);
+}
+function processBucketPlacement(el, targetBucket) {
+  if (el.dataset.locked === 'true') return;
+  const correctBucket = el.getAttribute('data-bucket');
+  const fb = document.getElementById('cat-feedback');
+  if (correctBucket === targetBucket) {
+    AudioEngine.playSuccess();
+    el.dataset.locked = 'true';
+    el.classList.remove('ring-4', 'ring-amber-400', 'border-cyan-400/60');
+    el.classList.add('border-emerald-400', 'bg-emerald-900/60');
+    el.draggable = false;
+    document.querySelector(`#bucket-${targetBucket} .bucket-list`).appendChild(el);
+    fb.textContent = '✅ 分類正確！做得好！';
+    if (document.querySelectorAll('#cat-pool .cat-chip').length === 0) {
+      fb.textContent = '🎉 太棒了！所有資料都已安全分類完畢！';
+      markMissionDone(0);
+    }
+  } else {
+    AudioEngine.playError();
+    fb.textContent = '❌ 哎呀！這項資訊放錯分類桶囉，想想看它會不會洩漏個人隱私？';
+  }
+}
+
+/* 任務2：拖拉配對 (Drag and Drop - 支援 Touch Event 觸控操作) */
+let selectedMatchLeft = null;
+function renderMissionDragMatch(container) {
+  const pairs = [
+    { id: 'm1', left: '🎣 釣魚網站連結', right: '偽裝成官方或中獎通知，騙取帳號密碼', key: 'A' },
+    { id: 'm2', left: '🤖 生成式 AI 幻覺', right: 'AI 可能會編造看似合理但其實錯誤的資料', key: 'B' },
+    { id: 'm3', left: '©️ 創用CC 授權', right: '作者預先同意他人在特定條件下合法使用作品', key: 'C' },
+    { id: 'm4', left: '🧩 問題拆解', right: '將大任務切成數個容易處理的小步驟解決', key: 'D' }
+  ];
+  const shuffledRight = [...pairs].sort(() => Math.random() - 0.5);
+
+  container.innerHTML = `
+    <div>
+      <h3 class="font-bold text-cyan-300">🔗 任務2：拖拉配對（拖曳左側卡片至右側對應解釋，支援平板觸控與點擊）</h3>
+      <p class="text-slate-200 mb-3">把左側的「資訊素養專有名詞」配對到右側正確的「行動與定義」！</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 items-center">
+      <div class="space-y-3">
+        ${pairs.map(p => `
+          <div id="${p.id}" draggable="true" data-key="${p.key}"
+               ondragstart="draggedId=this.id; event.dataTransfer.setData('text/plain', this.id)"
+               onclick="selectMatchCard(this)"
+               class="draggable-item match-left-card p-3.5 rounded-2xl bg-indigo-950 border-2 border-cyan-400 text-cyan-200 font-bold shadow-md">
+            ${p.left}
+          </div>
+        `).join('')}
+      </div>
+      <div class="space-y-3">
+        ${shuffledRight.map(p => `
+          <div data-target-key="${p.key}"
+               ondragover="event.preventDefault()"
+               ondrop="handleDropMatch(event, this)"
+               onclick="clickMatchTarget(this)"
+               class="match-target p-3.5 rounded-2xl bg-slate-950 border-2 border-dashed border-purple-400 text-slate-100 min-h-[64px] flex items-center justify-between cursor-pointer">
+            <span>${p.right}</span>
+            <span class="match-badge font-bold text-emerald-400 ml-2"></span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div id="match-feedback" class="text-amber-300 font-bold mt-2">請進行拖曳或點擊配對！</div>
+  `;
+
+  document.querySelectorAll('.match-left-card').forEach(card => {
+    enableTouchDrag(card, '.match-target', (el, targetZone) => {
+      verifyMatch(el, targetZone);
+    });
+  });
+}
+
+function selectMatchCard(el) {
+  if (el.dataset.locked === 'true') return;
+  AudioEngine.playClick();
+  document.querySelectorAll('.match-left-card').forEach(c => c.classList.remove('ring-4', 'ring-amber-400'));
+  selectedMatchLeft = el;
+  el.classList.add('ring-4', 'ring-amber-400');
+}
+function clickMatchTarget(targetEl) {
+  if (selectedMatchLeft) {
+    verifyMatch(selectedMatchLeft, targetEl);
+    selectedMatchLeft = null;
+  }
+}
+function handleDropMatch(e, targetEl) {
+  e.preventDefault();
+  const id = e.dataTransfer.getData('text/plain') || draggedId;
+  const el = document.getElementById(id);
+  if (el) verifyMatch(el, targetEl);
+}
+function verifyMatch(leftEl, targetEl) {
+  if (leftEl.dataset.locked === 'true' || targetEl.dataset.locked === 'true') return;
+  const fb = document.getElementById('match-feedback');
+  if (leftEl.dataset.key === targetEl.dataset.targetKey) {
+    AudioEngine.playSuccess();
+    leftEl.dataset.locked = 'true';
+    targetEl.dataset.locked = 'true';
+    leftEl.classList.remove('ring-4', 'ring-amber-400');
+    leftEl.classList.add('opacity-60', 'border-emerald-400');
+    targetEl.classList.remove('border-dashed', 'border-purple-400');
+    targetEl.classList.add('border-emerald-400', 'bg-emerald-950/50');
+    targetEl.querySelector('.match-badge').textContent = `✅ ${leftEl.textContent.trim()}`;
+    fb.textContent = '✅ 配對成功！';
+    if (document.querySelectorAll('.match-left-card[data-locked="true"]').length === 4) {
+      fb.textContent = '🎉 全部配對成功！獲得能源核心！';
+      markMissionDone(1);
+    }
+  } else {
+    AudioEngine.playError();
+    leftEl.classList.remove('ring-4', 'ring-amber-400');
+    fb.textContent = '❌ 這個配對不太對喔，再仔細讀讀看兩邊的意思！';
+  }
+}
+
+/* 任務3：記憶對對碰 (Memory Flip Cards) */
+let memCards = [];
+let memFlipped = [];
+let memMatchedCount = 0;
+
+function renderMissionMemory(container) {
+  const basePairs = [
+    { pairId: 1, text: '3010護眼法則' },
+    { pairId: 1, text: '用眼30分鐘\n休息10分鐘' },
+    { pairId: 2, text: '遇到網路霸凌' },
+    { pairId: 2, text: '不回罵並截圖\n向師長求助' },
+    { pairId: 3, text: '高強度密碼' },
+    { pairId: 3, text: '英數大小寫\n加上特殊符號' },
+    { pairId: 4, text: '事實查核三步' },
+    { pairId: 4, text: '查來源、比媒體\n確認發布時間' }
+  ];
+  memCards = basePairs.sort(() => Math.random() - 0.5).map((c, i) => ({ ...c, uid: i, matched: false }));
+  memFlipped = [];
+  memMatchedCount = 0;
+
+  container.innerHTML = `
+    <div>
+      <h3 class="font-bold text-cyan-300">🃏 任務3：記憶對對碰 — 資訊素養概念翻牌配對</h3>
+      <p class="text-slate-200 mb-3">點擊翻開兩張卡片，找出互相對應的「核心概念」與「行動解釋」！</p>
+    </div>
+    <div id="memory-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 flex-1">
+      ${memCards.map(c => `
+        <button id="mem-card-${c.uid}" onclick="flipMemoryCard(${c.uid})"
+                class="neon-btn p-3 rounded-2xl bg-gradient-to-br from-indigo-900 to-slate-900 border-2 border-purple-400/60 text-white font-bold flex items-center justify-center text-center min-h-[115px] whitespace-pre-line">
+          ❓ 點擊翻牌
+        </button>
+      `).join('')}
+    </div>
+    <div id="memory-feedback" class="text-amber-300 font-bold mt-2">已配對：0 / 4 組</div>
+  `;
+}
+
+function flipMemoryCard(uid) {
+  const card = memCards.find(c => c.uid === uid);
+  if (!card || card.matched || memFlipped.includes(uid) || memFlipped.length >= 2) return;
+
+  AudioEngine.playClick();
+  memFlipped.push(uid);
+  const btn = document.getElementById(`mem-card-${uid}`);
+  btn.textContent = card.text;
+  btn.classList.remove('from-indigo-900', 'to-slate-900');
+  btn.classList.add('bg-cyan-900', 'border-cyan-300');
+
+  if (memFlipped.length === 2) {
+    const [id1, id2] = memFlipped;
+    const c1 = memCards.find(c => c.uid === id1);
+    const c2 = memCards.find(c => c.uid === id2);
+    if (c1.pairId === c2.pairId) {
+      c1.matched = true;
+      c2.matched = true;
+      memMatchedCount++;
+      AudioEngine.playSuccess();
+      [id1, id2].forEach(id => {
+        const el = document.getElementById(`mem-card-${id}`);
+        el.classList.remove('bg-cyan-900', 'border-cyan-300');
+        el.classList.add('bg-emerald-900/80', 'border-emerald-400');
+      });
+      memFlipped = [];
+      document.getElementById('memory-feedback').textContent = `已配對：${memMatchedCount} / 4 組`;
+      if (memMatchedCount === 4) {
+        document.getElementById('memory-feedback').textContent = '🎉 記憶力超群！4 組概念全部配對成功！';
+        markMissionDone(2);
+      }
+    } else {
+      setTimeout(() => {
+        [id1, id2].forEach(id => {
+          const el = document.getElementById(`mem-card-${id}`);
+          if (el) {
+            el.textContent = '❓ 點擊翻牌';
+            el.classList.remove('bg-cyan-900', 'border-cyan-300');
+            el.classList.add('from-indigo-900', 'to-slate-900');
+          }
+        });
+        memFlipped = [];
+      }, 850);
+    }
+  }
+}
+
+/* 任務4：專屬創意小遊戲 — 星艦資安防護盾（點擊攔截網路威脅） */
+let arcadeTimer = null;
+let arcadeScore = 0;
+function renderMissionArcade(container) {
+  if (arcadeTimer) clearInterval(arcadeTimer);
+  arcadeScore = 0;
+  container.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h3 class="font-bold text-cyan-300">🛸 任務4：星艦資安防護盾（趣味反應挑戰）</h3>
+        <p class="text-slate-200">點擊攔截「🦠釣魚連結 / 💣假新聞」(+20分)，別誤傷「💎創用CC合法資源 / 🛡️強密碼」(-10分)！滿 100 分過關！</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="arcade-score-text" class="px-4 py-2 rounded-xl bg-slate-950 border border-amber-400 text-amber-300 font-black">能量分數：0 / 100</span>
+        <button onclick="startArcadeGame()" class="neon-btn px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 font-black">▶ 啟動防護雷達</button>
+      </div>
+    </div>
+    <div id="arcade-arena" class="relative flex-1 min-h-[240px] rounded-2xl bg-slate-950 border-2 border-cyan-500/40 overflow-hidden my-2 flex items-center justify-center">
+      <p class="text-slate-400 font-bold">點擊右上角「▶ 啟動防護雷達」開始攔截網路威脅！</p>
+    </div>
+  `;
+}
+
+function startArcadeGame() {
+  AudioEngine.playClick();
+  if (arcadeTimer) clearInterval(arcadeTimer);
+  arcadeScore = 0;
+  const arena = document.getElementById('arcade-arena');
+  const scoreEl = document.getElementById('arcade-score-text');
+  arena.innerHTML = '';
+  scoreEl.textContent = '能量分數：0 / 100';
+
+  const targets = [
+    { label: '🦠 釣魚中獎連結', bad: true, cls: 'bg-rose-600 border-rose-300' },
+    { label: '💣 內容農場假新聞', bad: true, cls: 'bg-amber-600 border-amber-300' },
+    { label: '👾 盜版木馬軟體', bad: true, cls: 'bg-purple-600 border-purple-300' },
+    { label: '💎 創用CC合法圖庫', bad: false, cls: 'bg-emerald-600 border-emerald-300' },
+    { label: '🛡️ 強密碼保護盾', bad: false, cls: 'bg-cyan-600 border-cyan-300' }
+  ];
+
+  arcadeTimer = setInterval(() => {
+    if (!document.getElementById('arcade-arena')) {
+      clearInterval(arcadeTimer);
+      return;
+    }
+    const item = targets[Math.floor(Math.random() * targets.length)];
+    const btn = document.createElement('button');
+    btn.textContent = item.label;
+    btn.className = `absolute px-4 py-2.5 rounded-2xl border-2 text-white font-bold shadow-xl transition-transform active:scale-90 min-h-[50px] ${item.cls}`;
+    btn.style.left = `${Math.random() * 64 + 5}%`;
+    btn.style.top = `${Math.random() * 64 + 8}%`;
+
+    btn.onclick = () => {
+      if (item.bad) {
+        arcadeScore += 20;
+        AudioEngine.playSuccess();
+      } else {
+        arcadeScore = Math.max(0, arcadeScore - 10);
+        AudioEngine.playError();
+      }
+      scoreEl.textContent = `能量分數：${arcadeScore} / 100`;
+      btn.remove();
+
+      if (arcadeScore >= 100) {
+        clearInterval(arcadeTimer);
+        arena.innerHTML = `<div class="text-center p-4 animate-pop"><p class="text-3xl font-black text-emerald-300">🎉 攔截成功！星艦防禦系統全數啟動！</p></div>`;
+        markMissionDone(3);
+      }
+    };
+
+    arena.appendChild(btn);
+    setTimeout(() => { if (btn.parentNode) btn.remove(); }, 2200);
+  }, 850);
+}
+
+/* ================= 6. 第3關：完整 10 題互動小測驗 ================= */
+const quizQuestions = [
+  {
+    category: "資訊安全與隱私",
+    type: "生活情境題",
+    question: "第 1 題：小宇在玩線上遊戲時，一位剛認識的網友私訊說：「只要告訴我你的真實姓名、住家地址和電話，我就送你限量版稀有寶物！」請問小宇應該怎麼做？",
+    options: [
+      "A. 趕快把地址和電話傳給他，免得錯過免費寶物",
+      "B. 拒絕透露任何個人資料，並將對話告知家長或老師",
+      "C. 只告訴他學校名稱和班級，這樣就不算洩漏個資",
+      "D. 先給他媽媽的手機號碼，請他直接聯絡媽媽"
+    ],
+    answer: 1,
+    explanation: "真實姓名、地址、電話與學校班級都是重要個人資料，網友常以免費點數或寶物誘騙個資，絕不可隨意透露！"
+  },
+  {
+    category: "密碼安全守則",
+    type: "觀念選擇題",
+    question: "第 2 題：為了保護自己的數位學習帳號不被盜用，下列哪一組密碼的安全性最高？",
+    options: [
+      "A. 12345678（好記又不會忘記）",
+      "B. 20140520（自己的出生年月日）",
+      "C. Star#2026!Go（包含大小寫英文、數字與特殊符號）",
+      "D. abcd1234（與好朋友共用同一組密碼方便互相幫忙）"
+    ],
+    answer: 2,
+    explanation: "高強度密碼應具備 8 個字元以上，並混合「英文大小寫、數字與特殊符號」，且不應使用生日、共用帳號或在公用電腦勾選記住密碼。"
+  },
+  {
+    category: "網路陷阱與交友",
+    type: "生活情境題",
+    question: "第 3 題：小晴在平板上看影片時，螢幕突然跳出視窗顯示：「恭喜您成為第 100 萬名幸運得主，點擊下方連結輸入帳號即可領取最新款手機！」這最可能是什麼？",
+    options: [
+      "A. 千載難逢的好運氣，應該立刻點擊輸入資料",
+      "B. 電腦系統自動發送的獎學金通知",
+      "C. 網路釣魚詐騙陷阱，應立即關閉視窗並向大人確認",
+      "D. 只要把連結轉傳給 5 個同學就能真的領到手機"
+    ],
+    answer: 2,
+    explanation: "突然彈出的中獎訊息或不明連結大多是釣魚詐騙，目的是竊取帳號密碼或植入惡意程式，千萬不要點擊！"
+  },
+  {
+    category: "數位公民與反霸凌",
+    type: "生活情境題",
+    question: "第 4 題：班級聊天群組裡，有幾位同學因為誤會開始用難聽的字眼辱罵阿哲，甚至惡意修圖嘲笑他。如果你是阿哲或看到這件事的同學，最正確的處理方式是什麼？",
+    options: [
+      "A. 在群組裡用更兇的髒話幫阿哲罵回去",
+      "B. 覺得很有趣，把醜照轉傳到其他班級群組",
+      "C. 保持冷靜不跟著起鬨，立刻「截圖保留證據」並向導師或家長求助",
+      "D. 假裝沒看見，鼓勵大家繼續在網路上吵架"
+    ],
+    answer: 2,
+    explanation: "面對網路霸凌時，切記「不轉傳、不回罵」，第一時間截圖保存對話與時間證據，並尋求師長協助。"
+  },
+  {
+    category: "尊重智慧財產權",
+    type: "應用題",
+    question: "第 5 題：六年級社會課要做「臺灣國家公園」簡報，小美在網路上找到一張標示「創用CC（BY-NC）」的玉山風景照。請問小美在報告中使用這張照片時，必須遵守什麼規定？",
+    options: [
+      "A. 網路抓的圖片直接放進簡報就好，不用寫任何說明",
+      "B. 必須標註原作者姓名與來源出處（BY），且只能用於教學報告等非商業用途（NC）",
+      "C. 可以把這張照片印成明信片拿到園遊會擺攤販售賺錢",
+      "D. 把照片角落的作者簽名裁切掉，假裝是自己拍的"
+    ],
+    answer: 1,
+    explanation: "創用CC中的「BY」代表必須標示作者姓名出處，「NC」代表非商業性使用，尊重智慧財產權是數位公民的基本素養！"
+  },
+  {
+    category: "有效搜尋技巧",
+    type: "應用題",
+    question: "第 6 題：阿翰想用搜尋引擎查詢「六年級學生每天應該睡多久才健康」，下列哪一種搜尋輸入方式最能精準找到相關資料？",
+    options: [
+      "A. 輸入整段話：「請問電腦先生我今年讀六年級請問我每天晚上幾點睡覺才不會長不高呢」",
+      "B. 提煉核心關鍵字，輸入：「國小高年級 睡眠時間 建議」",
+      "C. 只輸入兩個字：「睡覺」",
+      "D. 輸入：「我好想睡覺喔怎麼辦」"
+    ],
+    answer: 1,
+    explanation: "使用搜尋引擎時，將問題拆解並提煉出精準的「關鍵字組合」（如：國小高年級 睡眠時間 建議），能大幅提升搜尋效率！"
+  },
+  {
+    category: "辨識假訊息（媒體識讀）",
+    type: "生活情境題",
+    question: "第 7 題：阿公在家族群組轉傳一篇文章，標題寫著：「驚爆！喝白開水會致癌，科學家證實每天只能喝檸檬水，快轉發救家人！」你應該如何幫阿公查證這則訊息？",
+    options: [
+      "A. 標題寫著「科學家證實」，所以一定是百分之百真的",
+      "B. 透過「查證來源、比對多家主流媒體與衛生福利部公告、確認發布時間」進行事實查核",
+      "C. 趕快轉發到全校家長群組，寧可信其有",
+      "D. 只看文章底下的網友留言數量來決定真假"
+    ],
+    answer: 1,
+    explanation: "聳動誇張、要求「快轉發」往往是內容農場假訊息的特徵，必須查證官方機構與多家可信媒體才能判斷真偽。"
+  },
+  {
+    category: "認識生成式 AI",
+    type: "觀念選擇題",
+    question: "第 8 題：關於生成式 AI（例如 ChatGPT）的運作特性與使用態度，下列哪一項敘述最正確？",
+    options: [
+      "A. AI 擁有全宇宙最正確的知識庫，回答的內容絕對不會出錯",
+      "B. 寫作文或自然報告時，可以直接請 AI 寫完並一字不漏複製貼上當作自己的作業",
+      "C. AI 可能會產生看似合理但其實錯誤的資訊（AI幻覺），我們應查證內容並將其作為輔助學習工具",
+      "D. 只要問 AI 問題，就永遠不需要再自己動腦思考了"
+    ],
+    answer: 2,
+    explanation: "生成式 AI 可能會產生「AI幻覺」（編造錯誤事實），使用時必須自行查核驗證，並保持誠信不抄襲交作業。"
+  },
+  {
+    category: "運算思維與程式啟蒙",
+    type: "應用題",
+    question: "第 9 題：老師請全班規劃一場「六年級畢業惜別會」，小傑把活動拆解成「場地布置、節目表演、點心準備、邀請卡設計」四個小任務分別完成。這運用了運算思維中的哪一項核心能力？",
+    options: [
+      "A. 問題拆解（Decomposition）",
+      "B. 隨意猜測（Guessing）",
+      "C. 複製貼上（Copy & Paste）",
+      "D. 硬體組裝（Hardware Assembly）"
+    ],
+    answer: 0,
+    explanation: "將一個龐大複雜的任務拆解成數個容易處理的小問題，正是運算思維中「問題拆解（Decomposition）」的重要應用！"
+  },
+  {
+    category: "健康上網與檔案管理",
+    type: "綜合應用題",
+    question: "第 10 題：週末在家使用電腦製作專題簡報時，下列哪一種做法同時兼顧了「健康上網習慣」與「良好的數位檔案管理」？",
+    options: [
+      "A. 連續盯著螢幕 3 小時不休息，檔案全部隨便存在桌面並命名為「未命名123」",
+      "B. 關掉房間電燈摸黑看螢幕，做完直接拔掉電腦電源不存檔",
+      "C. 遵守「用眼 30 分鐘休息 10 分鐘」的 3010 法則，並建立「六年級專題」資料夾分類存檔與備份",
+      "D. 躺在床上用平板做報告，把所有照片都混在下載資料夾裡不整理"
+    ],
+    answer: 2,
+    explanation: "遵守 3010 護眼法則保護視力，並養成建立資料夾、清楚命名與定期備份的習慣，才是真正的未來數位達人！"
+  }
+];
+
+let currentQuizIdx = 0;
+let quizAnswered = false;
+
+function renderQuizQuestion() {
+  const q = quizQuestions[currentQuizIdx];
+  quizAnswered = false;
+  document.getElementById('quiz-active-area').classList.remove('hidden');
+  document.getElementById('quiz-result-area').classList.add('hidden');
+  document.getElementById('quiz-feedback-box').classList.add('hidden');
+
+  document.getElementById('quiz-progress-badge').textContent = `第 ${currentQuizIdx + 1} / ${quizQuestions.length} 題`;
+  document.getElementById('quiz-score-badge').textContent = `目前得分：${quizScore} 分`;
+  document.getElementById('quiz-category-tag').textContent = `📌 ${q.category}`;
+  document.getElementById('quiz-type-tag').textContent = `🧩 ${q.type}`;
+  document.getElementById('quiz-question-text').textContent = q.question;
+
+  const optGrid = document.getElementById('quiz-options-grid');
+  optGrid.innerHTML = q.options.map((opt, idx) => `
+    <button id="q-opt-${idx}" onclick="submitQuizAnswer(${idx})"
+            class="neon-btn p-4 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border-2 border-slate-600 text-left text-white font-bold flex items-center gap-3">
+      <span>${opt}</span>
+    </button>
+  `).join('');
+}
+
+function submitQuizAnswer(selectedIdx) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = quizQuestions[currentQuizIdx];
+  const isCorrect = selectedIdx === q.answer;
+
+  const fbBox = document.getElementById('quiz-feedback-box');
+  const fbTitle = document.getElementById('quiz-feedback-title');
+  const fbExp = document.getElementById('quiz-feedback-explanation');
+  const nextBtn = document.getElementById('quiz-next-btn');
+
+  q.options.forEach((_, idx) => {
+    const btn = document.getElementById(`q-opt-${idx}`);
+    btn.disabled = true;
+    if (idx === q.answer) {
+      btn.className = 'p-4 rounded-2xl bg-emerald-900/80 border-2 border-emerald-400 text-emerald-100 font-bold text-left';
+    } else if (idx === selectedIdx && !isCorrect) {
+      btn.className = 'p-4 rounded-2xl bg-rose-900/80 border-2 border-rose-400 text-rose-100 font-bold text-left';
+    } else {
+      btn.className = 'p-4 rounded-2xl bg-slate-900/60 border border-slate-700 text-slate-400 text-left opacity-60';
+    }
+  });
+
+  if (isCorrect) {
+    quizScore += 10;
+    updateTotalEnergy();
+    AudioEngine.playSuccess();
+    launchConfetti();
+    fbBox.className = 'rounded-2xl p-4 border-2 border-emerald-400 bg-emerald-950/85 animate-pop';
+    fbTitle.className = 'font-black text-emerald-300 text-2xl mb-1';
+    fbTitle.textContent = '🎉 答對了！+10 分！觀念非常清晰！';
+  } else {
+    AudioEngine.playError();
+    fbBox.className = 'rounded-2xl p-4 border-2 border-amber-400 bg-amber-950/85 animate-pop';
+    fbTitle.className = 'font-black text-amber-300 text-2xl mb-1';
+    fbTitle.textContent = `💡 差一點點！正確答案是選項 ${['A', 'B', 'C', 'D'][q.answer]}`;
+  }
+
+  document.getElementById('quiz-score-badge').textContent = `目前得分：${quizScore} 分`;
+  fbExp.textContent = `【觀念解析小叮嚀】${q.explanation}`;
+  nextBtn.textContent = (currentQuizIdx === quizQuestions.length - 1) ? '查看總結算成績 🏆' : '下一題 ➔';
+  fbBox.classList.remove('hidden');
+}
+
+function nextQuizQuestion() {
+  AudioEngine.playClick();
+  if (currentQuizIdx < quizQuestions.length - 1) {
+    currentQuizIdx++;
+    renderQuizQuestion();
+  } else {
+    showQuizResult();
+  }
+}
+
+function showQuizResult() {
+  document.getElementById('quiz-active-area').classList.add('hidden');
+  document.getElementById('quiz-result-area').classList.remove('hidden');
+  document.getElementById('final-score-display').textContent = `${quizScore} 分`;
+
+  let title = '';
+  let comment = '';
+  if (quizScore >= 90) {
+    title = '🌟 榮譽稱號：星際資訊安全大師';
+    comment = '太厲害了！你完全掌握了個資保護、數位倫理、媒體識讀與運算思維，是六年級最優秀的未來數位探險家！';
+    AudioEngine.playSuccess();
+    launchConfetti();
+  } else if (quizScore >= 70) {
+    title = '🚀 榮譽稱號：銀河數位守護特工';
+    comment = '表現非常棒！大部分的資訊素養觀念都難不倒你，記得把錯題的小叮嚀再複習一遍，就能成為滿分大師喔！';
+    AudioEngine.playSuccess();
+  } else {
+    title = '🛸 榮譽稱號：見習數位小尖兵';
+    comment = '你已經踏出數位探索的第一步囉！建議回到「第1關觀念星艦站」再翻閱一次閃示卡，然後再來挑戰一次吧！';
+  }
+
+  document.getElementById('final-rank-title').textContent = title;
+  document.getElementById('final-comment').textContent = comment;
+}
+
+function resetQuiz() {
+  AudioEngine.playClick();
+  currentQuizIdx = 0;
+  quizScore = 0;
+  updateTotalEnergy();
+  renderQuizQuestion();
+}
+
+/* ================= 7. 初始化 ================= */
+window.addEventListener('DOMContentLoaded', () => {
+  selectConceptPillar(0);
+  updateTotalEnergy();
+});
+</script>
+</body>
+</html>
